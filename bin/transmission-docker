@@ -1,0 +1,23 @@
+#!/bin/sh
+docker image inspect $USER/transmission:4.1.1 > /dev/null \
+|| \
+docker build \
+	-q \
+	-t $USER/transmission:4.1.1 \
+	--build-arg USER=$USER \
+	`dirname $0`/../docker/transmission-docker/ \
+&& \
+mkdir -p \
+	$HOME/.config/dockerize/transmission/ \
+	$HOME/Downloads/ \
+&& \
+docker run \
+	-d \
+	--rm \
+	--name transmission \
+	-e DISPLAY \
+	-v $HOME/.config/dockerize/transmission/:$HOME/.config/transmission/ \
+	-v $HOME/Downloads/:$HOME/Downloads/ \
+	-v /tmp/.X11-unix/:/tmp/.X11-unix/:ro \
+        --device /dev/dri \
+	$USER/transmission:4.1.1

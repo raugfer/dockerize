@@ -1,9 +1,9 @@
 #!/bin/sh
-docker image inspect $USER/ubuntu:26.04 > /dev/null \
+docker image inspect $USER/ubuntu:24.04 > /dev/null \
 || \
 docker build \
 	-q \
-	-t $USER/ubuntu:26.04 \
+	-t $USER/ubuntu:24.04 \
 	--build-arg USER=$USER \
 	`dirname $0`/../docker/ubuntu-docker/ \
 &&
@@ -12,11 +12,13 @@ mkdir -p $HOME/Projects/ \
 docker run \
 	-it \
 	--rm \
+	--privileged \
 	--hostname ubuntu \
 	--name ubuntu \
 	--network=host \
 	-e TERM=$TERM \
 	-w $PWD \
 	-v $HOME/Projects/:$HOME/Projects/ \
-	$USER/ubuntu:26.04 \
+        --device=/dev/sda:/dev/sda \
+	$USER/ubuntu:24.04 \
 	bash
